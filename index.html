@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הטיול המשפחתי ליפן · 1–21.10.2027</title>
+<meta name="description" content="המסלול המשפחתי ליפן, 1–21.10.2027: יום אחר יום, כל מקום עם מפה מוטמעת, קישור לגוגל מפות ותמונות.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#191714; --muted:#6c645b; --line:#e4dcd2; --bg:#fbf8f4; --card:#fff;
+    --accent:#b0472c; --accent2:#1f4e5f; --sand:#f2ece3;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    font-weight:400; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1140px,92vw); margin-inline:auto}
+
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:30; background:rgba(251,248,244,.92);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; align-items:center; gap:18px; padding:10px 0; overflow:auto}
+  .brand{font-weight:700; font-size:.98rem; white-space:nowrap; letter-spacing:.01em}
+  .brand span{color:var(--accent)}
+  .nav{display:flex; gap:6px; margin-inline-start:auto}
+  .nav a{font-size:.86rem; color:var(--muted); text-decoration:none; padding:6px 10px; border-radius:999px; white-space:nowrap}
+  .nav a:hover{background:var(--sand); color:var(--ink)}
+
+  /* hero */
+  .hero{position:relative; min-height:clamp(340px,58vh,560px); display:flex; align-items:flex-end; overflow:hidden}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,8,6,.15) 0%, rgba(10,8,6,.25) 45%, rgba(10,8,6,.78) 100%)}
+  .hero-in{position:relative; z-index:2; color:#fff; padding:clamp(20px,4vw,44px) 0; width:100%}
+  .hero h1{margin:0 0 6px; font-size:clamp(1.9rem,5vw,3.4rem); line-height:1.15; font-weight:700; letter-spacing:-.01em}
+  .hero .sub{font-size:clamp(.95rem,1.6vw,1.15rem); opacity:.92; margin:0 0 14px}
+  .hero .intro{max-width:62ch; font-size:clamp(.92rem,1.5vw,1.02rem); opacity:.92; margin:0}
+
+  /* facts */
+  .facts-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:-38px 0 0; position:relative; z-index:5}
+  .fact{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:0 6px 18px rgba(25,23,20,.05)}
+  .fact .k{font-size:.78rem; letter-spacing:.06em; color:var(--accent); font-weight:700; text-transform:uppercase}
+  .fact .v{font-size:.92rem; margin-top:4px}
+
+  section{margin:44px 0}
+  .sec-head{margin-bottom:16px}
+  .sec-label{font-size:.78rem; letter-spacing:.08em; color:var(--accent); font-weight:700; margin:0 0 4px}
+  h2{font-size:clamp(1.4rem,3vw,2rem); margin:0; font-weight:700; letter-spacing:-.01em}
+  h2 .en{display:block; font-size:.8rem; font-weight:400; color:var(--muted); letter-spacing:.06em; margin-top:4px; direction:ltr; text-align:right}
+  .lead-p{color:var(--muted); max-width:70ch; margin:10px 0 0}
+
+  /* at a glance */
+  .glance{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .glance a{display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:center;
+    padding:12px 16px; text-decoration:none; border-bottom:1px solid var(--line)}
+  .glance a:last-child{border-bottom:0}
+  .glance a:hover{background:#fdfaf6}
+  .glance .n{font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums}
+  .glance .t{font-weight:500}
+  .glance .t small{display:block; color:var(--muted); font-weight:400; font-size:.78rem; direction:ltr; text-align:right}
+  .glance .d{color:var(--muted); font-size:.85rem; white-space:nowrap}
+
+  /* region */
+  .region-band{position:relative; border-radius:var(--radius); overflow:hidden; margin-bottom:22px}
+  .region-band img{width:100%; height:clamp(190px,30vw,360px); object-fit:cover}
+  .region-band .cap{position:absolute; inset:auto 0 0 0; padding:18px 22px; color:#fff;
+    background:linear-gradient(transparent,rgba(8,6,5,.72))}
+  .region-band .cap .lab{font-size:.78rem; letter-spacing:.08em; opacity:.85; margin:0 0 2px}
+  .region-band .cap h2{color:#fff}
+  .region-band .cap h2 .en{color:rgba(255,255,255,.8)}
+  .region-intro{color:var(--muted); margin:0 0 18px; max-width:75ch}
+
+  /* day */
+  .day{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(16px,2.6vw,26px); margin-bottom:18px}
+  .day-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .day-num{width:42px; height:42px; border-radius:50%; background:var(--accent); color:#fff;
+    display:grid; place-items:center; font-weight:700; font-size:.95rem; flex:0 0 auto}
+  .day-date{color:var(--muted); font-size:.9rem}
+  .day h3{margin:10px 0 2px; font-size:clamp(1.15rem,2.4vw,1.5rem); font-weight:700}
+  .day .en-title{direction:ltr; text-align:right; color:var(--muted); font-size:.85rem; letter-spacing:.03em; margin:0 0 10px}
+  .overnight{display:inline-block; background:var(--sand); border-radius:999px; padding:4px 12px; font-size:.82rem; color:#4b453d}
+  .story{display:grid; gap:10px; margin:18px 0 4px}
+  .story-row{display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:start}
+  .story-lead{font-weight:700; color:var(--accent); font-size:.92rem}
+  .story-text{font-size:.95rem}
+
+  /* place */
+  .place{display:grid; gap:16px; border-top:1px dashed var(--line); margin-top:20px; padding-top:20px}
+  @media (min-width:920px){ .place{grid-template-columns:1fr 430px} }
+  .place h4{margin:0; font-size:1.1rem; font-weight:700}
+  .place h4 .en{display:block; direction:ltr; text-align:right; color:var(--muted); font-weight:400; font-size:.84rem; letter-spacing:.03em}
+  .place p.summary{margin:8px 0 0; font-size:.95rem; color:#332f2a}
+  .facts{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:6px}
+  .facts li{display:grid; grid-template-columns:104px 1fr; gap:10px; font-size:.9rem}
+  .facts .lbl{color:var(--muted)}
+  .facts bdi{font-weight:500}
+  .maplink{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-weight:700; font-size:.9rem;
+    color:var(--accent2); text-decoration:none; border-bottom:1.5px solid rgba(31,78,95,.25); padding-bottom:1px}
+  .maplink:hover{border-bottom-color:var(--accent2)}
+  .mapbox{position:relative; aspect-ratio:16/10; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#eae5de}
+  .mapbox iframe{width:100%; height:100%; border:0; display:block}
+  .pics{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .pics img{width:100%; height:148px; object-fit:cover; border-radius:12px}
+  .pics.single{grid-template-columns:1fr}
+  .pics.single img{height:200px}
+
+  /* maps section */
+  .maps{display:grid; gap:18px}
+  .mapcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px}
+  .mapcard h3{margin:0 0 2px; font-size:1.05rem}
+  .mapcard .en{color:var(--muted); font-size:.82rem; direction:ltr; text-align:right; margin:0 0 10px}
+  .mapcard .mapbox{aspect-ratio:16/9}
+  .mapnote{color:var(--muted); font-size:.82rem; margin:8px 0 0}
+
+  /* pool */
+  .pool{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px}
+  .pool .place{display:block; border:1px solid var(--line); border-radius:var(--radius); padding:14px; background:var(--card); margin:0}
+  .pool .mapbox{aspect-ratio:16/10; margin-top:12px}
+  .pool .pics img{height:120px}
+
+  /* changes */
+  .cols{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .col{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .col h3{margin:0 0 8px; font-size:1rem; color:var(--accent)}
+  .col ul{margin:0; padding-inline-start:18px; font-size:.92rem; color:#332f2a}
+  .col li{margin-bottom:6px}
+  .open .col h3{color:var(--accent2)}
+  .tag{display:inline-block; font-size:.72rem; background:var(--sand); border-radius:999px; padding:2px 8px; color:var(--muted); margin-inline-start:6px}
+
+  footer{border-top:1px solid var(--line); margin-top:56px; padding:26px 0 40px; color:var(--muted); font-size:.82rem}
+  .loading{padding:60px 0; text-align:center; color:var(--muted)}
+  @media (max-width:620px){
+    .glance a{grid-template-columns:34px 1fr}
+    .glance .d{grid-column:2; font-size:.8rem}
+    .story-row{grid-template-columns:1fr; gap:2px}
+    .story-lead{font-size:.85rem}
+    .facts li{grid-template-columns:96px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="loading" id="loading">טוען את המסלול…</div>
+<div id="app" hidden></div>
+
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function placeCard(p, opts = {}) {
+  const pics = (p.photos || []).slice(0, opts.pics || 2);
+  const picsHtml = pics.length
+    ? `<div class="pics${pics.length === 1 ? ' single' : ''}">` +
+      pics.map((src, i) => `<img src="${esc(src)}" alt="${esc(p.name)}${pics.length > 1 ? ' ' + (i + 1) : ''}" loading="lazy" decoding="async">`).join('') +
+      `</div>`
+    : '';
+  const facts = (p.facts && p.facts.length)
+    ? `<ul class="facts">` + p.facts.map(f => `<li><span class="lbl">${esc(f.label)}</span><span><bdi>${esc(f.value)}</bdi></span></li>`).join('') + `</ul>`
+    : '';
+  return `<div class="place">
+    <div class="place-text">
+      <h4>${esc(p.name)}<span class="en">${esc(p.nameEn)}</span></h4>
+      <p class="summary">${esc(p.summary)}</p>
+      ${facts}
+      <a class="maplink" href="${esc(p.mapLink)}" target="_blank" rel="noopener">הדף של ${esc(p.nameEn)} בגוגל מפות ↗</a>
+    </div>
+    <div class="place-media">
+      <div class="mapbox"><iframe src="${esc(p.mapEmbed)}" title="מפה: ${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      ${picsHtml}
+    </div>
+  </div>`;
+}
+
+function dayBlock(d, places) {
+  const story = (d.story || []).map(s => `<div class="story-row"><div class="story-lead">${esc(s.lead)}</div><div class="story-text">${esc(s.text)}</div></div>`).join('');
+  const pls = (d.places || []).map(id => placeCard(places[id])).join('');
+  return `<article class="day" id="day-${d.n}">
+    <div class="day-top"><span class="day-num">${d.n}</span><span class="day-date">${esc(d.date)}</span>
+      <span class="overnight">לינה: ${esc(d.overnight.replace('לינה: ', ''))}</span></div>
+    <h3>${esc(d.title)}</h3>
+    <p class="en-title">${esc(d.titleEn)}</p>
+    <div class="story">${story}</div>
+    ${pls}
+  </article>`;
+}
+
+function render(data) {
+  const m = data.meta;
+  const glance = data.days.map(d => `<a href="#day-${d.n}">
+      <span class="n">${d.n}</span>
+      <span class="t">${esc(d.title)}<small>${esc(d.titleEn)}</small></span>
+      <span class="d">${esc(d.date)}</span></a>`).join('');
+
+  const regions = data.regions.map(r => {
+    const days = r.days.map(n => data.days.find(d => d.n === n)).filter(Boolean);
+    return `<section id="region-${r.id}">
+      <div class="region-band">
+        ${r.lead ? `<img src="${esc(r.lead)}" alt="${esc(r.heading)}" loading="lazy" decoding="async">` : ''}
+        <div class="cap"><p class="lab">${esc(r.label)}</p>
+          <h2>${esc(r.heading)}<span class="en">${esc(r.headingEn)}</span></h2></div>
+      </div>
+      <p class="region-intro">${esc(r.intro)}</p>
+      ${days.map(d => dayBlock(d, data.places)).join('')}
+    </section>`;
+  }).join('');
+
+  const pool = data.pool.map(id => placeCard(data.places[id], { pics: 1 })).join('');
+
+  const changes = `<div class="cols">
+      <div class="col"><h3>מה ירד</h3><ul>${data.changes.dropped.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="col"><h3>מה נשאר</h3><ul>${data.changes.kept.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="col"><h3>מה עבר מקום</h3><ul>${data.changes.moved.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>`;
+
+  const open = `<div class="cols open">${data.open.map(o => `<div class="col"><h3>${esc(o.title)}<span class="tag">${esc(o.tag)}</span></h3><p style="margin:0;font-size:.92rem">${esc(o.text)}</p></div>`).join('')}</div>`;
+
+  const maps = `<div class="maps">
+    <div class="mapcard">
+      <h3>כל המסלול על מפה אחת</h3>
+      <p class="en">Japan October 27 · Google My Maps</p>
+      <div class="mapbox"><iframe src="${esc(data.maps.mymapsEmbed)}" title="מפת המסלול ב-Google My Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <p class="mapnote">המפה נטענת מ-Google My Maps. אם היא לא מוצגת, <a href="${esc(data.maps.mymapsLink)}" target="_blank" rel="noopener">פתחו אותה ב-My Maps</a>.</p>
+    </div>
+    <div class="mapcard">
+      <h3>הקטע ברכב</h3>
+      <p class="en">Tokyo → Hakone → Matsumoto → Takayama → Shirakawa-go → Kanazawa</p>
+      <div class="mapbox"><iframe src="${esc(data.maps.carEmbed)}" title="מסלול הנהיגה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <p class="mapnote"><a href="${esc(data.maps.carLink)}" target="_blank" rel="noopener">פתחו את מסלול הנהיגה בגוגל מפות ↗</a></p>
+    </div>
+    <div class="mapcard">
+      <h3>הקטע ברכבת</h3>
+      <p class="en">Kanazawa → Osaka → Tokyo</p>
+      <div class="mapbox"><iframe src="${esc(data.maps.trainEmbed)}" title="מסלול הרכבות" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <p class="mapnote"><a href="${esc(data.maps.trainLink)}" target="_blank" rel="noopener">פתחו את מסלול הרכבות בגוגל מפות ↗</a></p>
+    </div>
+  </div>`;
+
+  document.getElementById('app').innerHTML = `
+  <header class="topbar"><div class="wrap topbar-in">
+    <div class="brand">יפן <span>2027</span></div>
+    <nav class="nav">
+      <a href="#glance">במבט אחד</a>
+      <a href="#region-tokyo">טוקיו</a>
+      <a href="#region-alps">האלפים</a>
+      <a href="#region-kansai">קיוטו ואוסקה</a>
+      <a href="#maps">המפה</a>
+      <a href="#pool">פול אטרקציות</a>
+    </nav>
+  </div></header>
+
+  <div class="hero">
+    <img src="${esc(m.hero)}" alt="יפן" fetchpriority="high">
+    <div class="hero-in"><div class="wrap">
+      <h1>${esc(m.title)}</h1>
+      <p class="sub">${esc(m.subtitle)}</p>
+      <p class="intro">${esc(m.intro)}</p>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts-strip">${m.facts.map(f => `<div class="fact"><div class="k">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join('')}</div>
+
+    <section id="glance">
+      <div class="sec-head"><p class="sec-label">20 ימים</p><h2>המסלול במבט אחד<span class="en">At a glance</span></h2></div>
+      <div class="glance">${glance}</div>
+    </section>
+
+    ${regions}
+
+    <section id="maps">
+      <div class="sec-head"><p class="sec-label">גיאוגרפיה</p><h2>המסלול על המפה<span class="en">The route on the map</span></h2>
+        <p class="lead-p">המפה של המסלול ב-Google My Maps, ולצידה שני הקטעים הגדולים: הנהיגה באלפים והרכבות בין הערים. כל מפה כאן אינטראקטיבית ואפשר להזיז ולהתקרב.</p></div>
+      ${maps}
+    </section>
+
+    <section id="pool">
+      <div class="sec-head"><p class="sec-label">להחלפה</p><h2>פול אטרקציות<span class="en">Alternatives</span></h2>
+        <p class="lead-p">מועמדים מחוץ למסלול, כדי להחליף אטרקציה בלי לבנות את הדף מחדש. כל מועמד הוא נקודה מלאה: שם, מקום על המפה, שורה ומה שכדאי לדעת לפני שמזמינים.</p></div>
+      <div class="pool">${pool}</div>
+    </section>
+
+    <section id="changes">
+      <div class="sec-head"><p class="sec-label">מול ההצעה של גו איסט</p><h2>מה ירד, מה נשאר ומה עבר<span class="en">What changed</span></h2></div>
+      ${changes}
+    </section>
+
+    <section id="open">
+      <div class="sec-head"><p class="sec-label">לפני שמזמינים</p><h2>החלטות פתוחות<span class="en">Open decisions</span></h2></div>
+      ${open}
+    </section>
+  </div>
+
+  <footer><div class="wrap">
+    <p>${esc(m.credit)}</p>
+    <p>המסלול, המקומות והמרחקים נבדקו מול תוכנית גו איסט (תוכנית 1011217, הוכנה ב-29.12.2026) ומול מקורות המידע של כל אטרקציה. אין בדף הזמנות או מחירים של מלונות, טיסות או כרטיסים.</p>
+  </div></footer>`;
+  document.getElementById('loading').remove();
+  document.getElementById('app').hidden = false;
+}
+
+fetch('data.json').then(r => r.json()).then(render).catch(err => {
+  document.getElementById('loading').textContent = 'לא הצלחתי לטעון את נתוני המסלול.';
+  console.error(err);
+});
+</script>
+</body>
+</html>
