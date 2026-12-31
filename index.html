@@ -82,6 +82,20 @@
   .region-intro{color:var(--muted); margin:0 0 18px; max-width:75ch}
 
   /* day */
+  .day-summary{font-size:1rem; font-weight:600; background:var(--sand); border-radius:12px; padding:11px 14px; margin:8px 0 0}
+  .day-note{font-size:.88rem; color:#5a5248; border-right:3px solid var(--accent); padding:2px 10px; margin:12px 0 0; line-height:1.6}
+  .day-note span{font-weight:700; color:var(--accent); margin-left:6px}
+  .timeline{list-style:none; margin:18px 0 4px; padding:0}
+  .timeline li{display:grid; grid-template-columns:104px 1fr; gap:14px; padding:11px 0; border-top:1px dashed var(--line)}
+  .timeline li:first-child{border-top:0; padding-top:4px}
+  .tl-time{font-weight:700; color:var(--accent); font-size:.9rem; direction:ltr; text-align:right}
+  .tl-body b{display:block; font-size:.98rem; margin-bottom:2px}
+  .tl-body p{margin:0; font-size:.93rem; color:#3d3831; line-height:1.65}
+  .howto{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(16px,2.4vw,24px); margin:26px 0 0}
+  .howto-h{font-size:1.05rem; margin:0 0 10px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .howto-h .en{color:var(--muted); font-size:.8rem; font-weight:400; direction:ltr}
+  .howto ul{margin:0; padding:0 18px 0 0; display:grid; gap:7px}
+  .howto li{font-size:.93rem; color:#3d3831; line-height:1.6}
   .day{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(16px,2.6vw,26px); margin-bottom:18px}
   .day-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
   .day-num{width:42px; height:42px; border-radius:50%; background:var(--accent); color:#fff;
@@ -151,6 +165,9 @@
     .hero{min-height:clamp(300px,52vh,460px)}
     .glance a{grid-template-columns:34px 1fr}
     .glance .d{grid-column:2; font-size:.8rem}
+    .timeline li{grid-template-columns:74px 1fr; gap:10px}
+    .tl-time{font-size:.8rem}
+    .day-summary{font-size:.94rem}
     .story-row{grid-template-columns:1fr; gap:2px}
     .story-lead{font-size:.85rem}
     .facts li{grid-template-columns:96px 1fr}
@@ -189,14 +206,17 @@ function placeCard(p, opts = {}) {
 }
 
 function dayBlock(d, places) {
-  const story = (d.story || []).map(s => `<div class="story-row"><div class="story-lead">${esc(s.lead)}</div><div class="story-text">${esc(s.text)}</div></div>`).join('');
+  const tl = (d.timeline || []).map(s => `<li><div class="tl-time">${esc(s.t)}</div><div class="tl-body"><b>${esc(s.title)}</b><p>${esc(s.text)}</p></div></li>`).join('');
+  const note = d.note ? `<p class="day-note"><span>כדאי לדעת</span>${esc(d.note)}</p>` : '';
   const pls = (d.places || []).map(id => placeCard(places[id])).join('');
   return `<article class="day" id="day-${d.n}">
     <div class="day-top"><span class="day-num">${d.n}</span><span class="day-date">${esc(d.date)}</span>
       <span class="overnight">לינה: ${esc(d.overnight.replace('לינה: ', ''))}</span></div>
     <h3>${esc(d.title)}</h3>
     <p class="en-title">${esc(d.titleEn)}</p>
-    <div class="story">${story}</div>
+    <p class="day-summary">${esc(d.summary || '')}</p>
+    ${note}
+    <ol class="timeline">${tl}</ol>
     ${pls}
   </article>`;
 }
@@ -287,6 +307,11 @@ function render(data) {
   <div class="wrap">
     <div class="facts-strip">${m.facts.map(f => `<div class="fact"><div class="k">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join('')}</div>
 
+    <section id="howto" class="howto">
+      <h2 class="howto-h">איך לקרוא את הדף<span class="en">How to read this page</span></h2>
+      <ul>${(m.howto || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    </section>
+
     <section id="glance">
       <div class="sec-head"><p class="sec-label">20 ימים</p><h2>המסלול במבט אחד<span class="en">At a glance</span></h2></div>
       <div class="glance">${glance}</div>
@@ -306,14 +331,16 @@ function render(data) {
       <div class="pool">${pool}</div>
     </section>
 
-    <section id="changes">
-      <div class="sec-head"><p class="sec-label">מול ההצעה של גו איסט</p><h2>מה ירד, מה נשאר ומה עבר<span class="en">What changed</span></h2></div>
-      ${changes}
+    <section id="open">
+      <div class="sec-head"><p class="sec-label">לפני שמזמינים</p><h2>החלטות פתוחות<span class="en">Open decisions</span></h2>
+        <p class="lead-p">שלושה דברים שנשארו פתוחים וצריך לסגור לפני הזמנות: הסוף של הטיול, הגרלת מוזיאון נינטנדו, ומה נשאר מחוץ למסלול.</p></div>
+      ${open}
     </section>
 
-    <section id="open">
-      <div class="sec-head"><p class="sec-label">לפני שמזמינים</p><h2>החלטות פתוחות<span class="en">Open decisions</span></h2></div>
-      ${open}
+    <section id="changes">
+      <div class="sec-head"><p class="sec-label">אם משווים לתוכנית המקורית</p><h2>מה ירד, מה נשאר ומה עבר<span class="en">What changed</span></h2>
+        <p class="lead-p">הקטע הזה מיועד למי שמכיר את ההצעה המקורית של גו איסט. מי שרואה את התוכנית בפעם הראשונה יכול לדלג עליו ישר לסוף הדף.</p></div>
+      ${changes}
     </section>
   </div>
 
