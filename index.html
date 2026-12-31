@@ -117,6 +117,11 @@
 
   /* maps section */
   .maps{display:grid; gap:18px}
+  .mymaps-card{display:flex; flex-direction:column; gap:10px; justify-content:center; min-height:210px; background:linear-gradient(160deg,#f7f2ea,#ece4d8); border:1px dashed var(--line); border-radius:14px; padding:20px}
+  .mymaps-card p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.65}
+  .mymaps-card p b{color:var(--ink)}
+  .mm-btn{display:inline-block; align-self:flex-start; background:var(--accent); color:#fff; text-decoration:none; padding:12px 20px; border-radius:999px; font-weight:700; font-size:.92rem}
+  .mm-btn:hover{background:#983c25}
   .mapcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px}
   .mapcard h3{margin:0 0 2px; font-size:1.05rem}
   .mapcard .en{color:var(--muted); font-size:.82rem; direction:ltr; text-align:right; margin:0 0 10px}
@@ -177,7 +182,7 @@ function placeCard(p, opts = {}) {
       <a class="maplink" href="${esc(p.mapLink)}" target="_blank" rel="noopener">הדף של ${esc(p.nameEn)} בגוגל מפות ↗</a>
     </div>
     <div class="place-media">
-      <div class="mapbox"><iframe src="${esc(p.mapEmbed)}" title="מפה: ${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="mapbox"><iframe src="${esc(p.mapEmbed)}" title="מפה: ${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen></iframe></div>
       ${picsHtml}
     </div>
   </div>`;
@@ -230,25 +235,29 @@ function render(data) {
     <div class="mapcard">
       <h3>כל המסלול על מפה אחת</h3>
       <p class="en">Japan October 27 · Google My Maps</p>
-      <div class="mapbox"><iframe src="${esc(data.maps.mymapsEmbed)}" title="מפת המסלול ב-Google My Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-      <p class="mapnote">המפה נטענת מ-Google My Maps. אם היא לא מוצגת, <a href="${esc(data.maps.mymapsLink)}" target="_blank" rel="noopener">פתחו אותה ב-My Maps</a>.</p>
+      <div class="mymaps-card">
+        <p><b>המפה נפתחת ב-Google My Maps.</b></p>
+        <p>המפה שמורה בחשבון Google פרטי ולא משותפת לצפייה ציבורית, ולכן גוגל לא מאפשרת להציג אותה בתוך הדף. פותחים אותה בכפתור.</p>
+        <a class="mm-btn" href="${esc(data.maps.mymapsLink)}" target="_blank" rel="noopener">פתחו את המפה ב-Google My Maps ↗</a>
+      </div>
+      <p class="mapnote">כשהמפה תשותף בקישור ציבורי, היא תוצג כאן ישירות בתוך הדף.</p>
     </div>
     <div class="mapcard">
       <h3>הקטע ברכב</h3>
       <p class="en">Tokyo → Hakone → Matsumoto → Takayama → Shirakawa-go → Kanazawa</p>
-      <div class="mapbox"><iframe src="${esc(data.maps.carEmbed)}" title="מסלול הנהיגה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="mapbox"><iframe src="${esc(data.maps.carEmbed)}" title="מסלול הנהיגה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen></iframe></div>
       <p class="mapnote"><a href="${esc(data.maps.carLink)}" target="_blank" rel="noopener">פתחו את מסלול הנהיגה בגוגל מפות ↗</a></p>
     </div>
     <div class="mapcard">
       <h3>הרכבת מקנזאווה לאוסקה</h3>
       <p class="en">Kanazawa → Osaka · 15.10</p>
-      <div class="mapbox"><iframe src="${esc(data.maps.train1Embed)}" title="רכבת מקנזאווה לאוסקה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="mapbox"><iframe src="${esc(data.maps.train1Embed)}" title="רכבת מקנזאווה לאוסקה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen></iframe></div>
       <p class="mapnote"><a href="${esc(data.maps.train1Link)}" target="_blank" rel="noopener">פתחו את מסלול הרכבת בגוגל מפות ↗</a></p>
     </div>
     <div class="mapcard">
       <h3>השינקנסן מאוסקה לטוקיו</h3>
       <p class="en">Osaka → Tokyo · 20.10</p>
-      <div class="mapbox"><iframe src="${esc(data.maps.train2Embed)}" title="שינקנסן מאוסקה לטוקיו" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="mapbox"><iframe src="${esc(data.maps.train2Embed)}" title="שינקנסן מאוסקה לטוקיו" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen></iframe></div>
       <p class="mapnote"><a href="${esc(data.maps.train2Link)}" target="_blank" rel="noopener">פתחו את מסלול השינקנסן בגוגל מפות ↗</a></p>
     </div>
   </div>`;
