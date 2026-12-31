@@ -352,7 +352,7 @@ function render(data) {
   document.getElementById('app').hidden = false;
 }
 
-fetch('data.json', {cache:'no-store'}).then(r => r.json()).then(render).catch(err => {
+fetch('data.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(render).catch(err => {
   document.getElementById('loading').textContent = 'לא הצלחתי לטעון את נתוני המסלול.';
   console.error(err);
 });
