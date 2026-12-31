@@ -23,7 +23,7 @@
    },
    {
     "label": "רכב",
-    "value": "רכב שכור מטוקיו לקנזאווה, 8–14.10: יוקוהמה, האקונה והאלפים"
+    "value": "רכב שכור מ-8.10 עד 14.10: טוקיו → האקונה → מצומוטו → טקאיאמה → קנזאווה. יוקוהמה ברכבת ביום 6, לפניו."
    },
    {
     "label": "רכבות",
@@ -38,7 +38,7 @@
    "heading": "טוקיו",
    "headingEn": "Tokyo",
    "label": "ימים 1–8 · 1–8.10",
-   "intro": "שבעה לילות בטוקיו ועוד לילה אחד בהאקונה, אטרקציה מרכזית אחת ביום והשאר זמן חופשי.",
+   "intro": "שבעה לילות בטוקיו ועוד לילה אחד בהאקונה, אטרקציה מרכזית אחת ביום והשאר זמן חופשי. את טוקיו מסיירים ברכבת ובמטרו.",
    "caption": "10 תמונות מוויקימדיה קומונס.",
    "lead": "photos/lead-tokyo.jpg",
    "days": [
@@ -57,7 +57,7 @@
    "heading": "האלפים",
    "headingEn": "The Japanese Alps",
    "label": "ימים 9–14 · 9–14.10",
-   "intro": "שישה ימים: יום רכבת למצומוטו, יומיים במצומוטו, יומיים בטקאיאמה, שירקאווה-גו ויומיים בקנזאווה. הרכב השכור מכסה את מצומוטו עד קנזאווה.",
+   "intro": "שישה ימים בכביש: מהאקונה למצומוטו (שני לילות), לטקאיאמה (שני לילות), דרך שירקאווה-גו לקנזאווה (שני לילות). הרכב נאסף בטוקיו ב-8.10 ומוחזר בקנזאווה ב-14.10, ומכאן ממשיכים ברכבת.",
    "caption": "10 תמונות מוויקימדיה קומונס.",
    "lead": "photos/lead-alps.jpg",
    "days": [
@@ -74,7 +74,7 @@
    "heading": "קיוטו ואוסקה",
    "headingEn": "Kyoto & Osaka",
    "label": "ימים 15–20 · 15–20.10",
-   "intro": "בסיס אחד באוסקה מ-15 עד 19.10. קיוטו, נארה ואראשיאמה הם טיולי יום ברכבת, ופארק נארוטו בסוף.",
+   "intro": "בסיס אחד באוסקה מ-15 עד 19.10: קיוטו, נארה ואראשיאמה הן טיולי יום ברכבת, ופארק נארוטו ביום 16 באוטובוס לאוואג׳י. ב-20.10 שינקנסן לטוקיו ומשם לשדה.",
    "caption": "10 תמונות מוויקימדיה קומונס.",
    "lead": "photos/lead-kansai.jpg",
    "days": [
@@ -1574,7 +1574,10 @@
   "mymapsLink": "https://www.google.com/maps/d/view?mid=1qULPGWbBG6xfkJkFoc5iixZZd4YSaVs",
   "carEmbed": "https://maps.google.com/maps?saddr=Tokyo+Station&daddr=Lake+Ashi+Hakone+to:Matsumoto+Castle+to:Takayama+to:Shirakawa-go+to:Kanazawa+Station&dirflg=d&z=7&hl=he&output=embed",
   "carLink": "https://www.google.com/maps/dir/Tokyo+Station/Lake+Ashi+Hakone/Matsumoto+Castle/Takayama/Shirakawa-go/Kanazawa+Station/",
-  "trainEmbed": "https://maps.google.com/maps?saddr=Kanazawa+Station&daddr=Osaka+Station+to:Tokyo+Station&dirflg=r&z=6&hl=he&output=embed",
+  "train1Embed": "https://maps.google.com/maps?saddr=Kanazawa+Station&daddr=Osaka+Station&dirflg=r&z=7&hl=he&output=embed",
+  "train2Embed": "https://maps.google.com/maps?saddr=Osaka+Station&daddr=Tokyo+Station&dirflg=r&z=6&hl=he&output=embed",
+  "train1Link": "https://www.google.com/maps/dir/Kanazawa+Station/Osaka+Station/data=!4m2!4m1!3e3",
+  "train2Link": "https://www.google.com/maps/dir/Osaka+Station/Tokyo+Station/data=!4m2!4m1!3e3",
   "trainLink": "https://www.google.com/maps/dir/Kanazawa+Station/Osaka+Station/Tokyo+Station/data=!4m2!4m1!3e3"
  }
 }

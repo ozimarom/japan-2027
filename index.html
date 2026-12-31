@@ -240,10 +240,16 @@ function render(data) {
       <p class="mapnote"><a href="${esc(data.maps.carLink)}" target="_blank" rel="noopener">פתחו את מסלול הנהיגה בגוגל מפות ↗</a></p>
     </div>
     <div class="mapcard">
-      <h3>הקטע ברכבת</h3>
-      <p class="en">Kanazawa → Osaka → Tokyo</p>
-      <div class="mapbox"><iframe src="${esc(data.maps.trainEmbed)}" title="מסלול הרכבות" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-      <p class="mapnote"><a href="${esc(data.maps.trainLink)}" target="_blank" rel="noopener">פתחו את מסלול הרכבות בגוגל מפות ↗</a></p>
+      <h3>הרכבת מקנזאווה לאוסקה</h3>
+      <p class="en">Kanazawa → Osaka · 15.10</p>
+      <div class="mapbox"><iframe src="${esc(data.maps.train1Embed)}" title="רכבת מקנזאווה לאוסקה" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <p class="mapnote"><a href="${esc(data.maps.train1Link)}" target="_blank" rel="noopener">פתחו את מסלול הרכבת בגוגל מפות ↗</a></p>
+    </div>
+    <div class="mapcard">
+      <h3>השינקנסן מאוסקה לטוקיו</h3>
+      <p class="en">Osaka → Tokyo · 20.10</p>
+      <div class="mapbox"><iframe src="${esc(data.maps.train2Embed)}" title="שינקנסן מאוסקה לטוקיו" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <p class="mapnote"><a href="${esc(data.maps.train2Link)}" target="_blank" rel="noopener">פתחו את מסלול השינקנסן בגוגל מפות ↗</a></p>
     </div>
   </div>`;
 
